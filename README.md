@@ -2,7 +2,6 @@
 
 The only stack you'll ever need.
 
-- Nightly
 - [Leptos](https://leptos.dev)
 - [Axum](https://github.com/tokio-rs/axum)
 - [Compression](https://docs.rs/tower-http/latest/tower_http/compression/)
@@ -12,10 +11,10 @@ The only stack you'll ever need.
 - [Tauri](https://tauri.app)
 - Android
 
-| Server | Port |
-|-|-|
+| Server         | Port |
+| -------------- | ---- |
 | `cargo leptos` | 3000 |
-| `trunk` | 3010 |
+| `trunk`        | 3010 |
 
 ## Install
 
