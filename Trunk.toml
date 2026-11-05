@@ -7,6 +7,3 @@ ignore = "src-tauri"
 addresses = ["0.0.0.0"]
 port = 3010
 ws_protocol = "ws"
-
-[tools]
-tailwindcss = "4.1.18"

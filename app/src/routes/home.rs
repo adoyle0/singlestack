@@ -5,24 +5,14 @@ use singlestage::*;
 #[component]
 pub fn Home() -> impl IntoView {
     let add_todo = ServerAction::<AddTodo>::new();
-    let pending = add_todo.pending();
-
-    let refetch = RwSignal::new(false);
-    let todos = Resource::new(move || refetch.get(), |_| get_todos());
-
     let form_ref = NodeRef::<leptos::html::Form>::new();
-
-    Effect::new(move || {
-        if !pending.get() {
-            refetch.set(!refetch.get_untracked())
-        }
-    });
+    let todo_res = Resource::new(move || !add_todo.pending().get(), |_| get_todos());
 
     view! {
         <main class="mx-4 w-sm space-y-4">
             <ActionForm
-                node_ref=form_ref
                 action=add_todo
+                node_ref=form_ref
                 on:submit=move |_| {
                     form_ref.get_untracked().unwrap().reset();
                 }
@@ -32,11 +22,11 @@ pub fn Home() -> impl IntoView {
                     <InputGroupAddon align="inline-end">
                         <Button
                             aria_label="Add todo"
+                            size="xs"
                             title="Add todo"
                             variant="secondary"
-                            button_type="submit"
                         >
-                            "Add"
+                            "Submit"
                         </Button>
                     </InputGroupAddon>
                 </InputGroup>
@@ -48,10 +38,15 @@ pub fn Home() -> impl IntoView {
                 view! { <Spinner /> }
             }>
                 {move || Suspend::new(async move {
-                    let todos = todos.await.unwrap_or_default();
+                    let todos = todo_res.await.unwrap_or_default();
+
                     view! {
                         <ul>
-                            <For each=move || todos.to_owned() key=|todo| todo.id.clone() let(todo)>
+                            <For
+                                each=move || todos.to_owned()
+                                key=|todo| todo.id.to_owned()
+                                let(todo)
+                            >
                                 <li>
                                     <Button
                                         aria_label="Delete todo"
@@ -61,9 +56,8 @@ pub fn Home() -> impl IntoView {
                                         on:click=move |_| {
                                             let id = todo.id.clone();
                                             spawn_local(async move {
-                                                let res = delete_todo(id).await;
-                                                if res.is_ok() {
-                                                    refetch.set(!refetch.get_untracked())
+                                                if delete_todo(id).await.is_ok() {
+                                                    todo_res.refetch()
                                                 }
                                             });
                                         }

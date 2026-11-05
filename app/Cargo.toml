@@ -20,13 +20,9 @@ thiserror.workspace = true
 # ssr
 axum = { workspace = true, optional = true }
 simple_logger = { workspace = true, optional = true }
-tokio = { workspace = true, optional = true, features = ["full"] }
-tower = { workspace = true, optional = true, features = ["full"] }
-tower-http = { workspace = true, optional = true, features = [
-  "compression-full",
-  "cors",
-  "decompression-full",
-] }
+tokio = { workspace = true, optional = true }
+tower = { workspace = true, optional = true }
+tower-http = { workspace = true, optional = true }
 
 # csr
 console_error_panic_hook = { workspace = true, optional = true }

@@ -55,8 +55,10 @@ pub fn App() -> impl IntoView {
                             " csr"
                         } else if cfg!(feature = "ssr") {
                             " ssr"
+                        } else if cfg!(feature = "hydrate") {
+                            " hydrate"
                         } else {
-                            ""
+                            " err"
                         }}
                     </h1>
                 </a>
