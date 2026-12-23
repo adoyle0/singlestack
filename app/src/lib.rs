@@ -1,8 +1,7 @@
-mod api;
-mod routes;
+{% if surreal %}mod api;{% endif %}mod routes;
 
 use leptos::prelude::*;
-use leptos_meta::{MetaTags, Title, provide_meta_context};
+use leptos_meta::{Title, provide_meta_context};
 use leptos_router::{
     StaticSegment,
     components::{Route, Router, Routes},
@@ -10,7 +9,10 @@ use leptos_router::{
 use routes::*;
 use singlestage::*;
 
+#[cfg(feature = "ssr")]
 pub fn shell(options: LeptosOptions) -> impl IntoView {
+    use leptos_meta::MetaTags;
+
     view! {
         <!DOCTYPE html>
         <html lang="en">

@@ -7,16 +7,13 @@ edition = "2024"
 [dependencies]
 leptos.workspace = true
 leptos_axum = { workspace = true, optional = true }
-leptos_meta.workspace = true
+leptos_meta = { workspace = true }
 leptos_router.workspace = true
 
-cfg-if.workspace = true
-http.workspace = true
-serde = { workspace = true }
 singlestage = { workspace = true, optional = true }
+{% if surreal %}serde = { workspace = true }
 surrealdb = { workspace = true, optional = true }
-thiserror.workspace = true
-
+{% endif %}
 # ssr
 axum = { workspace = true, optional = true }
 simple_logger = { workspace = true, optional = true }
@@ -49,8 +46,8 @@ ssr = [
   "dep:leptos_axum",
   "dep:log",
   "dep:simple_logger",
-  "dep:surrealdb",
-  "dep:tokio",
+  {% if surreal %}"dep:surrealdb",
+  {% endif %}"dep:tokio",
   "dep:tower",
   "dep:tower-http",
   "leptos/ssr",

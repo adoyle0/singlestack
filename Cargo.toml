@@ -1,28 +1,18 @@
 [workspace]
-members = ["app", "hydrate", "src-tauri"]
+members = ["app", "hydrate"{% if tauri %}, "src-tauri" {% endif %}]
 resolver = "2"
 
 [workspace.dependencies]
 axum = "0.8"
-cfg-if = "1.0"
 console_error_panic_hook = "0.1"
 console_log = "1.0"
-http = "1.3"
-leptos = { version = "0.8" }
+leptos = { version = "0.8"{% if nightly %}, features = ["nightly"]{% endif %}}
 leptos_axum = { version = "0.8" }
 leptos_meta = { version = "0.8" }
-leptos_router = { version = "0.8" }
+leptos_router = { version = "0.8"{% if nightly %}, features = ["nightly"]{% endif %}}
 log = "0.4"
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1"
 simple_logger = "5.0"
-singlestage = { version = "0.4" }
-surrealdb = { version = "4", features = ["kv-surrealkv"] }
-tauri = "2"
-tauri-build = "2"
-tauri-plugin-log = "2"
-tauri-plugin-opener = "2"
-thiserror = "2.0"
+singlestage = { version = "0.4"{% if nightly %}, features = ["nightly"]{% endif %} }
 tokio = { version = "1", features = ["full"] }
 tower = { version = "0.5", features = ["full"] }
 tower-http = { version = "0.7", features = [
@@ -33,7 +23,11 @@ tower-http = { version = "0.7", features = [
 wasm-bindgen = "0.2"
 wasm-bindgen-test = "0.3"
 web-sys = "0.3"
-
+{% if surreal %}surrealdb = { version = "4", features = ["kv-surrealkv"] }
+serde = { version = "1.0", features = ["derive"] }
+{% endif %}{% if tauri %}tauri = "2"
+tauri-build = "2"
+tauri-plugin-log = "2"{% endif %}
 [profile.release]
 codegen-units = 1
 lto = true

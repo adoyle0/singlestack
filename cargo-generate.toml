@@ -1,3 +1,17 @@
 [template]
 exclude = ["*.icns", "*.ico", "*.jar", "*.png"]
 ignore = [".github", "Cargo.lock", "LICENSE"]
+
+[placeholders]
+nightly = { prompt = "Use nightly?", default = false, type = "bool" }
+surreal = { prompt = "Include SurrealDb and todo example?", default = false, type = "bool" }
+tauri = { prompt = "Include Tauri?", default = false, type = "bool" }
+
+[conditional.'!nightly']
+ignore = ["./rust-toolchain.toml"]
+
+[conditional.'!tauri']
+ignore = ["./src-tauri"]
+
+[conditional.'!surreal']
+ignore = ["./app/src/api.rs", "./app/src/db.rs"]

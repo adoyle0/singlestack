@@ -1,14 +1,14 @@
 use app::*;
 use leptos::prelude::*;
 
-#[cfg(feature = "ssr")]
-mod db;
+{% if surreal %}#[cfg(feature = "ssr")]
+mod db;{% endif %}
 
 #[cfg(feature = "ssr")]
 #[tokio::main]
-async fn main() -> surrealdb::Result<()> {
-    use axum::Router;
-    use db::*;
+async fn main() {
+    use axum::Router;{% if surreal %}
+    use db::*;{% endif %}
     use leptos_axum::{LeptosRoutes, generate_route_list};
     use tower::ServiceBuilder;
     use tower_http::{
@@ -17,8 +17,8 @@ async fn main() -> surrealdb::Result<()> {
         decompression::RequestDecompressionLayer,
     };
 
-    let db = db_setup().await?;
-
+{% if surreal %}    let db = db_setup().await.unwrap();
+{% endif %}
     let conf = get_configuration(None).unwrap();
     let addr = conf.leptos_options.site_addr;
     let leptos_options = conf.leptos_options;
@@ -29,9 +29,9 @@ async fn main() -> surrealdb::Result<()> {
         .leptos_routes_with_context(
             &leptos_options,
             routes,
-            move || {
+            move || { {% if surreal %}
                 provide_context(db.to_owned());
-            },
+{% endif %} },
             {
                 let leptos_options = leptos_options.clone();
                 move || shell(leptos_options.clone())
@@ -65,11 +65,9 @@ async fn main() -> surrealdb::Result<()> {
     )
     .await
     .unwrap();
-
-    Ok(())
 }
 
-#[cfg(not(feature = "ssr"))]
+#[cfg(feature = "csr")]
 fn main() {
     // set up logging
     _ = console_log::init_with_level(log::Level::Debug);

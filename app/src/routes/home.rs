@@ -1,9 +1,11 @@
-use crate::api::*;
-use leptos::{prelude::*, task::spawn_local};
-use singlestage::*;
-
+use leptos::prelude::*;
+{% if surreal %}
 #[component]
-pub fn Home() -> impl IntoView {
+pub fn Todo() -> impl IntoView {
+    use crate::api::*;
+    use leptos::task::spawn_local;
+    use singlestage::*;
+
     let add_todo = ServerAction::<AddTodo>::new();
     let form_ref = NodeRef::<leptos::html::Form>::new();
     let todo_res = Resource::new(move || !add_todo.pending().get(), |_| get_todos());
@@ -72,4 +74,8 @@ pub fn Home() -> impl IntoView {
             </Transition>
         </main>
     }
+}{% endif %}
+#[component]
+pub fn Home() -> impl IntoView {
+    view! { {% if surreal %}<Todo />{% endif %} }
 }

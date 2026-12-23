@@ -1,7 +1,7 @@
 [build]
 target = "app/index.html"
-minify = "on_release"
-ignore = "src-tauri"
+minify = "on_release"{% if tauri %}
+ignore = "src-tauri"{%endif %}
 
 [serve]
 addresses = ["0.0.0.0"]
